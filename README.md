@@ -47,8 +47,11 @@ radii 0.25-0.35 m, v0 = 1.5 m/s, β = 2, α = 0.3, dt = 1 ms.
 
 ## Tools
 
-Python 3, NumPy, Numba, SciPy, Matplotlib. Code was written with the help of
-an LLM assistant (Claude, Anthropic) and checked by the author.
+Python 3, NumPy, Numba, SciPy, Matplotlib.
+
+The simulation and analysis code, the theory notes and the report draft were
+developed with the help of Claude (Anthropic), an AI assistant. All code,
+results and text were reviewed by the author.
 
 ## Report
 
