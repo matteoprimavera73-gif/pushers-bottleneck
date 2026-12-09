@@ -49,3 +49,7 @@ radii 0.25-0.35 m, v0 = 1.5 m/s, β = 2, α = 0.3, dt = 1 ms.
 
 Python 3, NumPy, Numba, SciPy, Matplotlib. Code was written with the help of
 an LLM assistant (Claude, Anthropic) and checked by the author.
+
+## Report
+
+The LaTeX draft of the report is in `report/` (figures are read from `../figures` via graphicspath).

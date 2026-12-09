@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}{../figures/}}
+
+\newcommand{\fstar}{f^{*}}
+\newcommand{\Tp}{T_{\mathrm p}}
+\newcommand{\Tn}{T_{\mathrm n}}
+
+\title{Pushing at the door: a social dilemma at a pedestrian bottleneck\\[0.3em]
+\large Final project, Advanced Nonlinear Physics --- DRAFT}
+\author{Matteo [surname]}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a crowd leaving a room through a single door when a fraction $f$ of the pedestrians are
+``pushers'': agents that want to walk twice as fast and largely ignore the personal space of
+others, while everyone else keeps their distance from them. Using the social force model with an
+open boundary, in which every pedestrian who leaves re-enters at the back with the same
+behaviour, we obtain stationary states at fixed $f$ and door width $w$. Pushers always pass the
+door faster than normal walkers, yet the flow through the door falls by a factor of 2 to 3 between
+$f=0$ and $f=1$. Above a critical fraction $\fstar$, which grows from $0.36$ at $w=\SI{1.0}{m}$ to
+$0.43$ at $w=\SI{1.8}{m}$, pushers need longer to get out than anybody would in a crowd where nobody pushes: a
+physical tragedy of the commons. As $f$ grows, the distribution of time gaps between exits develops
+heavier power-law tails, and for the narrowest door its exponent approaches the clogging transition
+value $\alpha=2$. A closed-room evacuation gives the same picture with a slightly smaller $\fstar$.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+\paragraph{Background.}
+Dense crowds show collective phenomena that no single pedestrian intends: lanes in two-way
+corridors, stop-and-go waves, and intermittent flow and clogging at bottlenecks. Some of these are
+dangerous. Crowd disasters typically happen at exits, where many people press towards a
+constriction. A standard microscopic description is the social force model (SFM)
+\cite{helbing1995}, in which each pedestrian is a self-driven particle that obeys Newton's equations
+with a driving force towards its goal, a repulsive ``social'' force from other people and walls,
+and physical contact forces. The system is far from equilibrium: every agent injects energy and
+friction dissipates it.
+
+\paragraph{State of the art.}
+Helbing, Farkas and Vicsek \cite{helbing2000} showed that in the SFM a crowd in a hurry can leave a
+room more slowly than a calm one: above a desired speed of about $\SI{1.5}{m/s}$, the evacuation
+time grows again because people form arches at the door that friction keeps stable
+(``faster is slower''). Experiments with grains, animals and people found the same intermittent
+flow, with time gaps between consecutive passages whose distribution has a power-law tail
+$p(\Delta t)\sim \Delta t^{-\alpha}$; the exponent $\alpha$ controls whether the flow eventually
+stops, and $\alpha=2$ marks the clogging transition \cite{zuriguel2014}. Garcimart\'in
+\emph{et al.}~\cite{garcimartin2016} showed that more competitive pedestrians produce heavier tails.
+Whether faster-is-slower occurs in real crowds is still debated: several experiments without real
+shoving do not find it \cite{haghani2019}, and in an experiment with a prescribed fraction of
+selfish participants the flow increased with that fraction \cite{nicolas2017}.
+
+The conflict between individual gain and collective loss was framed as a game by
+Heli\"ovaara \emph{et al.}~\cite{heliovaara2013}: pedestrians choose to be patient or impatient,
+impatience pays for the individual but clogs the exit, and the fraction of impatient agents
+emerges from the game equilibrium.
+
+\paragraph{This work.}
+Here we impose the fraction of pushers $f$ as a control parameter, define pushers only through two
+physical parameters of the SFM, and measure the outcome separately for pushers and normal walkers.
+We ask:
+\begin{quote}
+\emph{In a social force crowd at a bottleneck, how do the passage times of pushers and normal walkers
+depend on the pusher fraction $f$, is there a critical fraction $\fstar$ above which pushers are worse
+off than in a crowd where nobody pushes, and how does $\fstar$ depend on the door width $w$?}
+\end{quote}
+The null hypothesis is
+\textbf{H0}: \emph{the mean passage time of pushers relative to normal walkers and the flow through
+the door do not depend on $f$, and there is no crossover $\fstar$.}
+The alternatives are (H1) $\Tp<\Tn$ for all $0<f<1$; (H2) the flow decreases with $f$;
+(H3) there is an $\fstar$ with $\Tp(\fstar)=T_0$, where $T_0$ is the passage time at $f=0$, and
+$\fstar$ grows with $w$.
+
+%=====================================================================
+\section{Model}
+%=====================================================================
+
+\subsection{Social force model}
+Pedestrian $i$ has mass $m$, radius $r_i$, position $\mathbf x_i$ and velocity $\mathbf v_i$, and
+obeys \cite{helbing2000}
+\begin{equation}
+m\frac{d\mathbf v_i}{dt}=m\frac{v^0_i\mathbf e_i-\mathbf v_i}{\tau}
++\sum_{j\neq i}\mathbf f_{ij}+\sum_W\mathbf f_{iW}.
+\label{eq:sfm}
+\end{equation}
+The first term relaxes the velocity to the desired velocity $v^0_i\mathbf e_i$ in a time $\tau$,
+where $\mathbf e_i$ points towards the exit. A lone agent reaches $v(t)=v^0(1-e^{-t/\tau})$, so
+$v^0$ is its free walking speed, while a blocked agent pushes with force $mv^0/\tau$.
+With $r_{ij}=r_i+r_j$, $d_{ij}=|\mathbf x_i-\mathbf x_j|$, the unit vector
+$\mathbf n_{ij}=(\mathbf x_i-\mathbf x_j)/d_{ij}$ and its tangent $\mathbf t_{ij}$, the interaction is
+\begin{equation}
+\mathbf f_{ij}=\Big[A_i\,e^{(r_{ij}-d_{ij})/B}+k\,g(r_{ij}-d_{ij})\Big]\mathbf n_{ij}
++\kappa\,g(r_{ij}-d_{ij})\,\Delta v^t_{ji}\,\mathbf t_{ij},\qquad g(x)=\max(x,0),
+\label{eq:fij}
+\end{equation}
+with $\Delta v^t_{ji}=(\mathbf v_j-\mathbf v_i)\cdot\mathbf t_{ij}$. The exponential is the social
+repulsion, a behavioural wish to keep a distance; the $k$ term is the body compression and the
+$\kappa$ term the sliding friction, both acting only on contact. Walls exert the same three forces.
+Contact forces obey Newton's third law; the social force does not have to, since $A_i$ belongs to
+agent $i$. All parameter values (Table~\ref{tab:params}) are those of Ref.~\cite{helbing2000}.
+
+We define the body pressure on agent $i$ as the sum of the radial contact forces divided by its
+perimeter, $P_i=\sum_j k\,g(r_{ij}-d_{ij})/(2\pi r_i)$, a common crush-risk indicator \cite{helbing2000}.
+
+\subsection{Pushers}
+A pusher differs from a normal walker in two behavioural parameters only:
+\begin{equation}
+v^0_{\mathrm p}=\beta\,v^0,\qquad A_{\mathrm p}=\alpha_{\mathrm p}A,
+\end{equation}
+with default $\beta=2$ and $\alpha_{\mathrm p}=0.3$. The pusher feels a weak repulsion from others,
+but others still feel the full repulsion $A$ from the pusher, so the social interaction is
+non-reciprocal: normal walkers yield and pushers fill the gaps. Body stiffness and friction are the
+same for everyone. A randomly chosen fraction $f$ of the $N$ agents are pushers.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Quantity & Symbol & Value\\
+\midrule
+Agents in the room & $N$ & 150\\
+Room (depth $\times$ width) & $L\times W$ & $\SI{12}{m}\times\SI{10}{m}$\\
+Door width & $w$ & 1.0, 1.2, 1.4, \SI{1.8}{m}\\
+Radius & $r_i$ & uniform in $[0.25,0.35]$\,m\\
+Mass, relaxation time & $m$, $\tau$ & \SI{80}{kg}, \SI{0.5}{s}\\
+Desired speed (normal) & $v^0$ & \SI{1.5}{m/s}\\
+Social repulsion & $A$, $B$ & \SI{2000}{N}, \SI{0.08}{m}\\
+Body force, friction & $k$, $\kappa$ & $\SI{1.2e5}{kg\,s^{-2}}$, $\SI{2.4e5}{kg\,m^{-1}s^{-1}}$\\
+Pusher speed / repulsion ratio & $\beta$, $\alpha_{\mathrm p}$ & 2, 0.3 (varied in Sec.~\ref{sec:aggr})\\
+Pusher fraction & $f$ & 0 to 1\\
+\bottomrule
+\end{tabular}
+\caption{Model parameters. Physical parameters follow Ref.~\cite{helbing2000}.}
+\label{tab:params}
+\end{table}
+
+\subsection{Geometry and boundary conditions}
+The room is a rectangle with walls on three sides and a door of width $w$ centred in the fourth
+(Fig.~\ref{fig:snap}). The desired direction $\mathbf e_i$ points to a point \SI{1}{m} beyond the
+door centre. We use two set-ups.
+
+\emph{Open boundary with re-injection (main study).} An agent that has walked \SI{1}{m} past the
+door is put back at a random free position in a strip $0.4<x<\SI{2.0}{m}$ at the back of the room, at
+rest and with the same type. The number of agents in the room and the pusher fraction are therefore
+constant, and the door reaches a statistically stationary state. This mirrors door experiments in
+which participants walk back to the start after passing.
+
+\emph{Closed-room evacuation (side study).} All $N$ agents start inside and leave once. This is the
+set-up of Ref.~\cite{helbing2000} and of evacuation drills, but it is transient: the crowd thins out
+and, since pushers leave first, the pusher fraction inside decreases during a run.
+
+Periodic boundaries, natural for corridor problems such as lane formation, would reduce to
+re-injection here and are not used.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig0_snapshots.png}
+\caption{Snapshots of a closed-room evacuation with $f=0.2$ (pushers in red) and $w=\SI{1.2}{m}$.
+Pushers work their way to the front and are all out by \SI{60}{s}.}
+\label{fig:snap}
+\end{figure}
+
+%=====================================================================
+\section{Solution method}
+%=====================================================================
+
+\paragraph{Numerics.} Equation~\eqref{eq:sfm} is integrated with the semi-implicit (symplectic)
+Euler scheme and a time step $\Delta t=\SI{1}{ms}$, about 160 times smaller than the period
+$2\pi\sqrt{m/k}\approx\SI{0.16}{s}$ of the body spring. Pair forces are evaluated directly for all
+pairs closer than \SI{2}{m} (beyond which the social force is below $10^{-7}A$), and walls are line
+segments. The code is written in Python with the inner loops compiled by Numba; one steady-state
+run (\SI{300}{s} of simulated time, 150 agents) takes about \SI{20}{s} on one laptop core.
+
+\paragraph{Protocol (re-injection).} Agents are placed at random without overlap, a fraction $f$ is
+made pushers, and the system is run for \SI{300}{s}. The first \SI{60}{s} are discarded as a
+transient. For every door crossing we record its time and the \emph{passage time}, the time since
+the agent was last injected. Each $(f,w)$ point is repeated with 5 independent seeds.
+
+\paragraph{Observables.}
+\begin{itemize}
+\item $\Tp$, $\Tn$: mean passage time of pushers and of normal walkers; $T_0$: mean passage time at $f=0$.
+\item Flow $J$: crossings per second in the stationary window. By Little's law, $N/J$ is the mean
+time an agent spends in the system, a crowd-level cost that, unlike the mean over passages, is
+not biased towards the agents who pass most often.
+\item $\fstar$: the value of $f$ where $\Tp(f)=T_0$, by linear interpolation; its uncertainty is
+the standard deviation over 2000 bootstrap resamples of the seeds.
+\item Time gaps $\Delta t$ between consecutive crossings, pooled over seeds; the tail exponent is
+estimated with the Hill maximum-likelihood estimator for gaps above $t_{\min}=\SI{1}{s}$,
+\begin{equation}
+\hat\alpha=1+n\Big[\sum_{k=1}^{n}\ln(\Delta t_k/t_{\min})\Big]^{-1},\qquad
+\sigma_{\hat\alpha}=(\hat\alpha-1)/\sqrt n .
+\end{equation}
+We also report the fraction of time spent in gaps longer than \SI{1}{s} (``clogged'').
+\end{itemize}
+
+\paragraph{Statistics.} Error bars are standard errors over seeds. H1 is tested with a one-sample
+$t$-test on $\Tn-\Tp$ over all runs with $0<f<1$; H2 with a linear regression of the crowd cost on
+$f$.
+
+\paragraph{Validation.} With $f=0$ and $w=\SI{1}{m}$, we varied the common desired speed from 0.6 to
+\SI{5}{m/s} in the evacuation set-up. The evacuation time has a minimum of $110\pm\SI{3}{s}$ at
+$v^0=\SI{2.5}{m/s}$ and rises to $133\pm\SI{4}{s}$ at \SI{5}{m/s} (Fig.~\ref{fig:fis}), reproducing
+faster-is-slower \cite{helbing2000}. The minimum sits at a higher $v^0$ than in
+Ref.~\cite{helbing2000}, plausibly because our room is deeper and walking time weighs more.
+Halving the time step changed passage times by less than one standard error.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{fig1_faster_is_slower.png}
+\caption{Validation: total evacuation time versus desired speed with no pushers ($w=\SI{1}{m}$,
+8 seeds per point).}
+\label{fig:fis}
+\end{figure}
+
+%=====================================================================
+\section{Results and analysis}
+%=====================================================================
+
+\subsection{Individual gain and collective loss}
+Figure~\ref{fig:steady} shows the mean passage times in the stationary state. At every door width
+and every $0<f<1$, pushers pass faster than normal walkers: averaged over $f$, $\Tn-\Tp$ ranges from
+\SI{29}{s} ($w=\SI{1.8}{m}$) to \SI{53}{s} ($w=\SI{1.2}{m}$), with $p<10^{-10}$ in every case
+(30 runs per door). H1 holds and the first part of H0 is rejected.
+
+The cost for the crowd shows in the flow (Fig.~\ref{fig:fstar}, right, and Table~\ref{tab:steady}).
+$J$ decreases monotonically with $f$ at every width, by a factor between 2.1 ($w=\SI{1.8}{m}$) and
+2.9 ($w=\SI{1.0}{m}$), and the regression of $N/J$ on $f$ has a positive slope with $p<10^{-11}$ at every width. The mean body pressure on normal walkers in the room rises from about \SI{30}{N/m} at $f=0$ to about \SI{400}{N/m} at $f=0.7$, nearly independently of $w$.
+H2 holds and the second part of H0 is rejected.
+
+Normal walkers lose most: at $w=\SI{1.2}{m}$ their passage time grows from \SI{59}{s} at $f=0$ to
+\SI{134}{s} at $f=0.5$. Pushers lose too: their passage time crosses the polite-crowd value $T_0$
+at $\fstar\approx0.36$--$0.43$ (Table~\ref{tab:steady}). Below $\fstar$ a pusher is better off than
+in a polite world; above it, pushing has made everyone slower, pushers included, and each
+individual pusher is still faster than the normal walkers around it. This is the structure of a
+tragedy of the commons, and H3 holds. For the narrowest door the dilemma turns into a lose-lose
+state: at $w=\SI{1.0}{m}$ and $f=0.7$ pushers and normal walkers have the same passage time
+($130\pm\SI{9}{s}$), 45\% above $T_0$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig7_steady_passage_times.png}
+\caption{Stationary state with re-injection: mean passage time of pushers (red) and normal walkers
+(grey) versus $f$ for four door widths. Dashed: $T_0$ (no pushers). Dotted: $\fstar$.
+5 seeds, \SI{240}{s} of stationary state each.}
+\label{fig:steady}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{ccccc}
+\toprule
+$w$ (m) & $T_0$ (s) & $J(f=0)$ (s$^{-1}$) & $J(f=1)$ (s$^{-1}$) & $\fstar$\\
+\midrule
+1.0 & $89.4\pm2.5$ & $1.46\pm0.06$ & $0.50\pm0.02$ & $0.36\pm0.02$\\
+1.2 & $59.1\pm0.7$ & $2.35\pm0.02$ & $0.86\pm0.03$ & $0.36\pm0.01$\\
+1.4 & $45.0\pm0.8$ & $3.23\pm0.06$ & $1.35\pm0.06$ & $0.40\pm0.01$\\
+1.8 & $29.2\pm0.4$ & $5.03\pm0.06$ & $2.41\pm0.05$ & $0.43\pm0.01$\\
+\bottomrule
+\end{tabular}
+\caption{Stationary state: passage time without pushers, flow without and with only pushers, and
+critical pusher fraction.}
+\label{tab:steady}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig8_steady_fstar_flow.png}
+\caption{Left: critical fraction $\fstar$ versus door width in the stationary state (blue) and the
+closed-room evacuation (grey); bootstrap errors. Right: stationary flow versus $f$.}
+\label{fig:fstar}
+\end{figure}
+
+\paragraph{Door width.} $\fstar$ grows with $w$ (Fig.~\ref{fig:fstar}, left): wider doors tolerate
+more pushers before pushing stops paying. A wider door clogs less (Sec.~\ref{sec:clog}), so the
+collective cost of a given $f$ is smaller and pushers keep their advantage longer.
+
+\paragraph{A note on averages.} The mean passage time over all crossings is not a good measure of
+the crowd's cost here: pushers go round the loop more often, so they are over-represented in it, and
+at small $f$ it even falls slightly below $T_0$. The flow $J$, or $N/J$ by Little's law, weights each
+agent equally and is the correct collective observable.
+
+\subsection{Clogging statistics}\label{sec:clog}
+The gaps between consecutive crossings are broadly distributed (Fig.~\ref{fig:gaps}, left), and
+their tail becomes heavier as $f$ increases. The Hill exponent decreases with $f$ at every door
+width (Fig.~\ref{fig:gaps}, right). For $w=\SI{1.0}{m}$ it falls from $3.46\pm0.14$ at $f=0$ to
+$2.12\pm0.06$ for $f\ge0.7$, close to the transition $\alpha=2$ at which the mean clog duration
+diverges \cite{zuriguel2014}. The share of time the door is blocked (gaps above \SI{1}{s}) rises
+from 39\% to 86\%. The same trend holds at $w=1.2$ ($4.5\to2.3$) and $1.4$\,m ($5.1\to2.6$).
+
+This is the microscopic mechanism of the collective loss. Pushers raise the density and the
+compression at the door, which is the faster-is-slower mechanism \cite{helbing2000}: larger normal
+forces let friction stabilise the arches that block the door. In the language of
+Ref.~\cite{garcimartin2016}, pushers make the crowd more competitive, and the door moves towards
+the clogging transition.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig9_steady_time_gaps.png}
+\caption{Left: survival function of the time gaps between crossings at $w=\SI{1.2}{m}$.
+Right: tail exponent $\alpha$ (Hill estimator, $\Delta t>\SI{1}{s}$) versus $f$;
+dashed line: clogging transition $\alpha=2$.}
+\label{fig:gaps}
+\end{figure}
+
+\subsection{Which kind of aggressiveness causes the dilemma}\label{sec:aggr}
+We varied the two pusher parameters separately at $w=\SI{1.2}{m}$ in the stationary state
+(4 seeds per point, $f\in\{0.1,0.2,0.3,0.5\}$; Fig.~\ref{fig:aggr}). Changing the speed ratio $\beta$
+from 1.33 to 2.67 hardly moves the crossover ($\fstar\approx0.37$--$0.38$ on this coarser grid).
+The repulsion ratio $\alpha_{\mathrm p}$ matters much more: with $\alpha_{\mathrm p}=0.1$,
+$\fstar$ drops to about $0.29$, while with $\alpha_{\mathrm p}=1$, pushers that only walk faster
+but respect personal space, $\Tp/T_0$ stays between 0.61 and 0.79 up to $f=0.5$ and there is no
+crossover in the range tested. The collective loss is therefore caused mainly by ignoring other
+people's space, not by being in a hurry. In the model this is natural: a low $A_{\mathrm p}$ lets
+pushers press into contact, which raises the compression at the door and stabilises clogs, while a
+higher desired speed alone is limited by the space in front.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig10_steady_aggressiveness.png}
+\caption{Stationary state, $w=\SI{1.2}{m}$: pusher passage time relative to $T_0$. Left: speed ratio
+$\beta$ at $\alpha_{\mathrm p}=0.3$. Right: repulsion ratio $\alpha_{\mathrm p}$ at $\beta=2$.
+Above the dashed line pushing no longer pays.}
+\label{fig:aggr}
+\end{figure}
+
+\subsection{Side study: closed-room evacuation}
+In the closed-room set-up the same picture appears (Fig.~\ref{fig:evac}). Pushers leave first at
+every $f$, the crowd's mean exit time grows with $f$ (at $w=\SI{1.2}{m}$ from \SI{34.8}{s} at $f=0$ to
+\SI{82.3}{s} at $f=1$), and the crossover lies at $\fstar=0.30\pm0.01$, $0.34\pm0.01$, $0.36\pm0.02$ and
+$0.45\pm0.02$ for $w=1.0$, 1.2, 1.4 and \SI{1.8}{m} (10 seeds per point). These values are close to the
+stationary ones, but lower for the narrowest door. A likely reason is that in the evacuation the
+pushers leave early and the end of every run is a polite, thinning crowd, so $f$ is only the initial
+composition. The mean body pressure on normal walkers rises about 80-fold, from \SI{7}{N/m} at $f=0$ to
+about \SI{560}{N/m} at $f=0.9$, as a room average. One run ($w=\SI{1.0}{m}$, $f=0.9$) clogged permanently,
+with 127 agents still inside after \SI{300}{s}, consistent with $\alpha$ approaching 2.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_exit_times_vs_f.png}
+\caption{Closed-room evacuation: mean exit time of pushers and normal walkers versus $f$
+(10 seeds per point). The bump at $w=\SI{1.0}{m}$, $f=0.9$ comes from one run that clogged permanently.}
+\label{fig:evac}
+\end{figure}
+
+\subsection{Limitations}
+\begin{itemize}
+\item The SFM with the parameters of Ref.~\cite{helbing2000} is known to produce strong clogging;
+experiments without real shoving often see no faster-is-slower effect \cite{haghani2019,nicolas2017}.
+Our results are predictions of the model, not of crowds in general.
+\item The pusher parameters $\beta$ and $\alpha_{\mathrm p}$ have no one-to-one counterpart in an
+instruction given to a participant.
+\item System size: with $N=300$ agents in a $\SI{16}{m}\times\SI{14}{m}$ room ($w=\SI{1.2}{m}$, 3 seeds)
+the crossover moves from $0.36$ to about $0.32$, so $\fstar$ depends weakly on $N$. A systematic
+finite-size study is left for future work.
+\item Passage times include the walk from the back of the room. Pushers walk faster, so part of
+their advantage is free-walking speed; this part is a few seconds, small compared with the waiting
+time at the door.
+\end{itemize}
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+In a social force crowd at a door, pushing is individually rational and collectively harmful.
+Pushers always pass faster than normal walkers, but every pusher added lowers the flow, and above
+a critical fraction $\fstar\approx0.36$--$0.43$ pushers are slower than in a crowd where nobody
+pushes. $\fstar$ increases with the door width. The mechanism is the one behind faster-is-slower:
+pushers compress the crowd at the door, clogs last longer, and the distribution of time gaps develops
+heavier tails, with the exponent approaching the clogging transition $\alpha=2$ for narrow doors.
+The dilemma is driven mainly by pushers ignoring personal space: pushers that only walk faster do
+not produce it in the range studied.
+The null hypothesis of no dependence on $f$ is rejected in both the stationary and the evacuation
+set-up.
+
+The prediction can be tested in a laboratory: a randomly chosen fraction of participants receives a
+competitive instruction \cite{nicolas2017,garcimartin2016}, participants loop back after passing so
+that the door is in a steady state, the door width is adjustable, and passage times and time gaps
+come from overhead video tracking. The measurable predictions are the sign of $\Tn-\Tp$, the
+monotonic decrease of the flow with $f$, the crossover $\fstar$ and its growth with $w$.
+
+%=====================================================================
+\section*{Tools used}
+%=====================================================================
+Simulations and analysis: Python 3.13 with NumPy, Numba, SciPy and Matplotlib. The code is
+available at \url{https://github.com/matteoprimavera73-gif/pushers-bottleneck}.
+An LLM assistant (Claude, Anthropic) was used to help write the simulation and analysis code, to
+draft the theory notes, and to draft this report; all code, results and text were checked by the
+author. [Adapt this statement to what you actually did.]
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}
