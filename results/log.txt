@@ -1,0 +1,3 @@
+80 runs in 72 s
+440 runs in 318 s
+240 runs in 143 s

@@ -1,0 +1,9 @@
+/home/user/pushers-bottleneck/scripts/../pedsim/model.py:383: RuntimeWarning: Mean of empty slice
+  press_normal=float(np.nanmean(pn[:s][tsamp > t_warm])),
+/home/user/pushers-bottleneck/scripts/../pedsim/model.py:383: RuntimeWarning: Mean of empty slice
+  press_normal=float(np.nanmean(pn[:s][tsamp > t_warm])),
+/home/user/pushers-bottleneck/scripts/../pedsim/model.py:383: RuntimeWarning: Mean of empty slice
+  press_normal=float(np.nanmean(pn[:s][tsamp > t_warm])),
+/home/user/pushers-bottleneck/scripts/../pedsim/model.py:383: RuntimeWarning: Mean of empty slice
+  press_normal=float(np.nanmean(pn[:s][tsamp > t_warm])),
+160 runs in 935 s
