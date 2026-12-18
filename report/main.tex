@@ -245,7 +245,7 @@ $J$ decreases monotonically with $f$ at every width, by a factor between 2.1 ($w
 H2 holds and the second part of H0 is rejected.
 
 Normal walkers lose most: at $w=\SI{1.2}{m}$ their passage time grows from \SI{59}{s} at $f=0$ to
-\SI{134}{s} at $f=0.5$. Pushers lose too: their passage time crosses the polite-crowd value $T_0$
+\SI{134}{s} at $f=0.5$. Pushers lose too: their gain $G(f)=(T_0-\Tp)/T_0$ decreases steadily with $f$ and crosses zero (Fig.~\ref{fig:steady}, bottom)
 at $\fstar\approx0.36$--$0.43$ (Table~\ref{tab:steady}). Below $\fstar$ a pusher is better off than
 in a polite world; above it, pushing has made everyone slower, pushers included, and each
 individual pusher is still faster than the normal walkers around it. This is the structure of a
@@ -256,8 +256,10 @@ state: at $w=\SI{1.0}{m}$ and $f=0.7$ pushers and normal walkers have the same p
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig7_steady_passage_times.png}
-\caption{Stationary state with re-injection: mean passage time of pushers (red) and normal walkers
-(grey) versus $f$ for four door widths. Dashed: $T_0$ (no pushers). Dotted: $\fstar$.
+\caption{Stationary state with re-injection, four door widths. Top: mean passage time of pushers
+(red) and normal walkers (grey) versus $f$; dashed: $T_0$ (no pushers). Bottom: pusher gain
+$G(f)=(T_0-\Tp)/T_0$, which changes sign at $\fstar$ (open circle, dotted line): for $f<\fstar$
+a pusher is faster than in a crowd where nobody pushes, for $f>\fstar$ it is slower.
 5 seeds, \SI{240}{s} of stationary state each.}
 \label{fig:steady}
 \end{figure}

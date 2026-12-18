@@ -58,9 +58,11 @@ def fstar(w, rng=np.random.default_rng(0), nb=2000):
     return est, np.nanstd(b)
 
 log('== Steady state (open boundary, re-injection), N = 150 inside, 240 s window ==')
-fig, axes = plt.subplots(1, len(doors), figsize=(4 * len(doors), 3.8))
+fig, axs = plt.subplots(2, len(doors), figsize=(4 * len(doors), 6.6), sharex=True,
+                        gridspec_kw={'height_ratios': [1.6, 1]})
+axes, gaxes = axs[0], axs[1]
 FS = {}
-for ax, w in zip(axes, doors):
+for ax, gax, w in zip(axes, gaxes, doors):
     Tp = [ms([r['Tp'] for r in g[(w, f)]]) for f in fs]
     Tn = [ms([r['Tn'] for r in g[(w, f)]]) for f in fs]
     Ta = [ms([r['T'] for r in g[(w, f)]]) for f in fs]
@@ -74,11 +76,26 @@ for ax, w in zip(axes, doors):
     if np.isfinite(FS[w][0]):
         ax.axvline(FS[w][0], color=RED, lw=0.8, ls=':')
         ax.text(FS[w][0], ax.get_ylim()[0], f' f* = {FS[w][0]:.2f}', color=RED, fontsize=9, va='bottom')
-    ax.set_title(f'door {w} m', fontsize=11); ax.set_xlabel('fraction of pushers f')
+    ax.set_title(f'door {w} m', fontsize=11)
+    # pusher gain relative to the polite crowd: crosses zero at f*
+    fi = [f for f in fs if f > 0]
+    G = [(T0 - a) / T0 for (a, _), f in zip(Tp, fs) if f > 0]
+    Ge = [b / T0 for (_, b), f in zip(Tp, fs) if f > 0]
+    gax.axhline(0, color=GREY, lw=1)
+    gax.fill_between([0, 1], 0, 1, color=RED, alpha=0.05, lw=0)
+    gax.errorbar(fi, G, Ge, color=RED, marker='o', ms=4, capsize=2)
+    gax.set_ylim(min(G) - 0.1, max(G) + 0.1); gax.set_xlim(-0.03, 1.03)
+    if np.isfinite(FS[w][0]):
+        gax.axvline(FS[w][0], color=RED, lw=0.8, ls=':')
+        gax.plot([FS[w][0]], [0], 'o', mfc='white', mec=RED, ms=7, zorder=5)
+    gax.text(0.98, 0.95, 'pushing pays', transform=gax.transAxes, ha='right', va='top', fontsize=8, color=GREY)
+    gax.text(0.03, 0.05, 'pushing costs', transform=gax.transAxes, ha='left', va='bottom', fontsize=8, color=GREY)
+    gax.set_xlabel('fraction of pushers f')
     for f, a, b, c, j in zip(fs, Tp, Tn, Ta, J):
         log(f'w={w} f={f:4.2f}  Tp={a[0]:6.1f}+-{a[1]:4.1f}  Tn={b[0]:6.1f}+-{b[1]:4.1f}  T={c[0]:6.1f}+-{c[1]:4.1f}  J={j[0]:5.2f}+-{j[1]:4.2f}  N/J={150/j[0]:6.1f}')
 axes[0].set_ylabel('mean passage time (s)'); axes[0].legend(frameon=False, fontsize=9)
-fig.suptitle('Steady state with re-injection: the same dilemma, f held fixed in time', fontsize=12)
+gaxes[0].set_ylabel('pusher gain (T_0 - T_p) / T_0')
+fig.suptitle('Steady state with re-injection: the pusher gain crosses zero at f*', fontsize=12)
 fig.tight_layout(); fig.savefig('figures/fig7_steady_passage_times.png')
 
 log('\n== f* steady state ==')
